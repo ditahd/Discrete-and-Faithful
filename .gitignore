@@ -6,3 +6,5 @@ __pycache__/
 *.pyc
 .DS_Store
 repacked-assets/
+distilled/
+assets-v2/

@@ -1,13 +1,22 @@
 # Preferred interval for complex hyperbolic triangle groups: certificates and verifiers
 
-Preliminary release `0.1.0-prelim`.
+Release `0.2.0` (distilled bank-free bundle; supersedes `0.1.0-prelim` for practical verification while keeping full backwards compatibility with `0.1.0-prelim`).
 
-This repository holds the verification entry point, adapters, case catalog and
+This repository holds the verification entry points, adapters, case catalog and
 manifests for the computer-assisted parts of a proof of Schwartz's
 preferred-interval conjecture for complex hyperbolic triangle groups of finite
-orders. The certificates themselves are attached to the GitHub Release as 36
-`.tar.gz` archives (42.0 GB compressed, 54.2 GB and 1,730,566 files extracted).
-Every extracted file is bound to this repository by size and SHA-256.
+orders.
+
+- **Release `0.2.0` (recommended):** **9 assets, 9.15 GB total** (`distilled/`),
+  preserving 100% of the mathematical witnesses losslessly (bit-exact `float64`
+  multipliers, all 1,470 cusp subdivision trees, all 377,118,850 BASIC rows, all
+  non-cusp exact/interval suites, and SHA-256-deduplicated native engines). The
+  24.49 GB of pre-baked `.npz` Taylor-model banks are dropped because rebuilding
+  them fresh from `box.json` reproduces the original banks deterministically in
+  ~8–36 s per case.
+- **Release `0.1.0-prelim` (archival):** 36 `.tar.gz` archives (42.0 GB
+  compressed, 54.2 GB and 1,730,566 files extracted) with pre-baked Taylor banks
+  included; every extracted file is bound to `manifests/release-v1.json`.
 
 **Status.** Preliminary and not refereed. This is not a formal proof: the written
 arguments are not part of this release, and a Lean formalization is in progress.
@@ -42,61 +51,74 @@ theorem is the content of the written arguments. The written argument for
 the separate (3,3,n) certificate checks the computational premises of a direct
 argument for that family. Infinite orders are not covered.
 
-## Running the checks
+## Running the checks (`0.2.0` distilled bundle — recommended)
 
-Requirements: Linux or macOS; CPython **3.11.15** exactly (for example via
-`uv python install 3.11.15`); about 110 GB of free disk for the archives
-(42 GB, removable after extraction), the payload (54 GB) and scratch space; and
-at least 3.5 GiB of free RAM. The verifier checks 3.5 GiB of available RAM and
-8 GiB of free disk before every process.
+Requirements: Linux or macOS; CPython **3.11.15** (for example via
+`uv python install 3.11.15`); about **12–15 GB** of free disk; and at least
+3.5 GiB of free RAM.
 
 ```sh
 python3.11 -m venv .venv
 .venv/bin/python -m pip install --require-hashes -r requirements-hashed.lock
+.venv/bin/python -m pip install zstandard==0.25.0
 ```
 
-Download the Release archives into `assets/` (or pass `--base-url` with the
-Release download URL), then verify and extract them. Every archive, member size
-and member hash is checked against the manifests in `manifests/`:
+Download, verify, and unpack the 9 `0.2.0` release assets (~9.15 GB total) into
+`distilled/`:
+
+```sh
+.venv/bin/python -I -B tools/fetch_distilled.py --destination .
+```
+
+Run the official non-cusp suites directly against `distilled/base/` (69 MB):
+
+```sh
+.venv/bin/python -I -B verify.py --suite three-three-n --data-root distilled/base --output verification-output/33n
+.venv/bin/python -I -B verify.py --suite outer --data-root distilled/base --output verification-output/outer
+.venv/bin/python -I -B verify.py --suite exact --data-root distilled/base --output verification-output/exact
+.venv/bin/python -I -B verify.py --suite small --smoke --data-root distilled/base --output verification-output/small-smoke
+```
+
+Run bank-free cusp verification (rebuilds `tm_sources64` and `tm_ext` in a fresh
+temporary directory from `box.json`, checks all stages with assertions enabled):
+
+```sh
+.venv/bin/python -I -B verify_distilled.py --case pB10/b0000 --case gen30/b0073 --case s14/b0073
+.venv/bin/python -I -B verify_distilled.py --smoke --jobs 4
+```
+
+## Running the archival `0.1.0-prelim` checks
+
+All original `0.1.0-prelim` manifests (`manifests/release-v1.json`,
+`SHA256SUMS.assets`) and tooling (`tools/fetch_assets.py`, `verify.py`) remain
+intact. For the archival 42 GB / 54 GB full-bank release:
 
 ```sh
 .venv/bin/python -I -B tools/fetch_assets.py --assets-dir assets --destination .
-```
-
-A subset can be fetched with `--group` (for example `--group originals --group s14`);
-[docs/verification.md](docs/verification.md) lists the groups each check needs.
-
-Run one case, one suite, or everything:
-
-```sh
-.venv/bin/python -I -B verify.py --suite cusp --family s14 --case b0073 --output verification-output/s14-b0073
-.venv/bin/python -I -B verify.py --suite outer --output verification-output/outer
-.venv/bin/python -I -B verify.py --suite all --smoke --output verification-output/smoke
 .venv/bin/python -I -B verify.py --suite all --output verification-output/full
 ```
 
 Suites: `integrity`, `cusp`, `small`, `exact`, `outer`, `globals`, `audits`,
 `three-three-n`, `all`. Only the unfiltered `--suite all` run reports
 `ALL_RELEASE_NUMERICAL_CHECKS_PASSED`; anything narrower reports
-`REQUESTED_SUBSET_PASSED`. Each run writes `result.json`, one log per check and
-the native reports into a fresh output directory. Do not use `python -O`: the
-checks are assertions.
+`REQUESTED_SUBSET_PASSED`. Do not use `python -O`: the checks are assertions.
 
 ## Contents
 
-- `verify.py` — the single entry point; it runs one numerical process at a time
-  with one thread, assertions enabled, in fresh scratch directories.
+- `verify_distilled.py` — bank-free verifier for the `0.2.0` distilled bundle
+  (`distilled/`), supporting per-case checks, `--smoke`, and multi-core `--jobs`.
+- `verify.py` — original `0.1.0-prelim` single-process entry point (also runs
+  all non-cusp suites directly on `--data-root distilled/base`).
 - `adapters/` — launches the native verifiers from the payload unchanged and
   replays retained BASIC multipliers, saved outer leaves and polar traces;
   `adapters/native/` holds the checkers of the saved tail, time and path stages
   for p ≥ 14 and the support replay for p = 14.
-- `tools/` — download and extraction (`fetch_assets.py`), suite dispatch,
-  whole-family audits, smoke selection, and byte-identical re-packing of the
-  archives (`repack_assets.py`).
-- `manifests/` — `release-v1.json` (archives, sizes, hashes, corpus counts),
-  `cases-v1.json` (the 1,470 cusp cases and their payload paths), and one
-  per-file manifest per archive.
-- `docs/verification.md` — what each suite checks, the inputs it needs, run times.
-- `docs/formats.md` — payload layout and data formats.
-- `SHA256SUMS.assets`, `SHA256SUMS.repository` — checksums of the archives and of
-  this repository's files.
+- `tools/` — download and unpacking (`fetch_distilled.py` for `0.2.0`,
+  `fetch_assets.py` for `0.1.0-prelim`), `tools/distill/` (streaming distillation
+  pipeline reproducing `0.2.0` from `0.1.0-prelim`), suite dispatch, whole-family
+  audits, smoke selection, and `repack_assets.py`.
+- `manifests/` — `release-v2.json` and `DISTILLATION_REPORT.json` (`0.2.0`),
+  `release-v1.json`, `cases-v1.json`, and the 36 per-file manifests (`0.1.0-prelim`).
+- `docs/verification.md`, `docs/formats.md` — suite details and data formats.
+- `SHA256SUMS.assets.v2`, `SHA256SUMS.distilled`, `SHA256SUMS.assets`,
+  `SHA256SUMS.repository` — checksums for `0.2.0`, `0.1.0-prelim`, and repository files.

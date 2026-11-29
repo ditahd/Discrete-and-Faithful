@@ -1,3 +1,33 @@
+# 0.2.0
+
+Lossless bank-free distillation of the `0.1.0-prelim` verification bundle:
+reduces the release from **36 archives / 42.03 GB compressed / 54.19 GB and
+1,730,566 files extracted** down to **9 archives / 9.15 GB** while preserving
+100% of the mathematical witnesses bit-for-bit.
+
+- **24.49 GB of pre-baked `.npz` Taylor-model banks dropped** (`tm_sources*.npz`,
+  `tm_ext*.npz`, 2,406 files). Rebuilding them fresh from `box.json` on CPython
+  `3.11.15` + `numpy==2.4.6` deterministically reproduces the banks in ~8–36 s
+  per case.
+- **19.16 GB across 1,654,263 BASIC weight files compacted to 7.0 GB** across 9
+  per-family SQLite databases (`distilled/cusp_weights/<family>.sqlite`): strips
+  redundant `source_pairs` (`= keys[row_ids]`), repeated per-batch `exponents`,
+  informative-only `margin`, and 1.65M ZIP headers; stores `row_ids` (`uint32`),
+  `accepted_methods` (`uint8`), and bit-exact `float64` `(wa, wb, gamma)` in a
+  columnar byte-shuffled `zstd -9` layout (`377,118,850` rows across all 1,470
+  cusp cases).
+- **9.56 GB of cusp stage JSONs compacted to 1.5 GB** (`distilled/cusp_meta/*.sqlite`,
+  `zstd -9` blobs bound to original member SHA-256s).
+- **47,239 `.py` files (305 MB) deduplicated to 1.3 MB** in `distilled/code_cas/`.
+- **All non-cusp suites intact in 69 MB** (`distilled/base/`): runs `three-three-n`,
+  `outer`, `exact`, and `small` directly via `verify.py --data-root distilled/base`.
+- New entry points `tools/fetch_distilled.py`, `verify_distilled.py`, and
+  `tools/distill/` (reproducible streaming distillation from `0.1.0-prelim`).
+- Full backwards compatibility with `0.1.0-prelim` (`manifests/release-v1.json`,
+  `SHA256SUMS.assets`, `tools/fetch_assets.py`, `verify.py` preserved unchanged).
+
+---
+
 # 0.1.0-prelim
 
 Preliminary release of the certificates and verifiers for the computer-assisted

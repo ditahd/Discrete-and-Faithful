@@ -1,0 +1,110 @@
+{
+  "asset_bytes": 9139786767,
+  "asset_count": 9,
+  "asset_limit_exclusive_bytes": 1900000000,
+  "assets": [
+    {
+      "bytes": 26358799,
+      "files": 2515,
+      "group": "base",
+      "kind": "tar.zst",
+      "name": "preferred-interval-0.2.0-base.tar.zst",
+      "payload_bytes": 67805545,
+      "sha256": "cd22006e4d84334c60034b47d51a70b9d489d82fcd61e2727373a40cd1843d15"
+    },
+    {
+      "bytes": 1637457920,
+      "files": 9,
+      "group": "cusp-meta",
+      "kind": "tar",
+      "name": "preferred-interval-0.2.0-cusp-meta.tar",
+      "payload_bytes": 1637449728,
+      "sha256": "27ff7b523a879c50c382663180e2719d96262c544e2c6fb058c2937e7f75e199"
+    },
+    {
+      "bytes": 1156198400,
+      "files": 4,
+      "group": "weights-pB",
+      "kind": "tar",
+      "name": "preferred-interval-0.2.0-weights-pB.tar",
+      "payload_bytes": 1156190208,
+      "sha256": "242d39bcc91cbb5587ecb4cab0b63045f5354f37b3fad7d090059b9561c2107f"
+    },
+    {
+      "bytes": 214794240,
+      "files": 1,
+      "group": "weights-gen30",
+      "kind": "file",
+      "name": "preferred-interval-0.2.0-weights-gen30.sqlite",
+      "payload_bytes": 214794240,
+      "sha256": "be22fe92e88f9a5387969681af522e175057d59a598734fc59e4ef5a42253d1b",
+      "target": "distilled/cusp_weights/gen30.sqlite"
+    },
+    {
+      "bytes": 836681728,
+      "files": 1,
+      "group": "weights-s15",
+      "kind": "file",
+      "name": "preferred-interval-0.2.0-weights-s15.sqlite",
+      "payload_bytes": 836681728,
+      "sha256": "fe0273ef74999c210e7040285c9f75aec63e7d689c346ae4b213c1e53f7c14d8",
+      "target": "distilled/cusp_weights/s15.sqlite"
+    },
+    {
+      "bytes": 1187676160,
+      "files": 1,
+      "group": "weights-s14",
+      "kind": "file",
+      "name": "preferred-interval-0.2.0-weights-s14.sqlite",
+      "payload_bytes": 1187676160,
+      "sha256": "16581572f84d1a78250e78e5d264de9d0bd163bd0ac2fd8375d8295e100ab073",
+      "target": "distilled/cusp_weights/s14.sqlite"
+    },
+    {
+      "bytes": 1212059648,
+      "files": 1,
+      "group": "weights-s16",
+      "kind": "file",
+      "name": "preferred-interval-0.2.0-weights-s16.sqlite",
+      "payload_bytes": 1212059648,
+      "sha256": "b8068a9566cb7b71136373dae7c5e18173613463f3227cc8d7fe8cc0ac183077",
+      "target": "distilled/cusp_weights/s16.sqlite"
+    },
+    {
+      "bytes": 1500000000,
+      "group": "weights-small",
+      "kind": "split-part",
+      "name": "preferred-interval-0.2.0-weights-small.sqlite.part00",
+      "offset": 0,
+      "part_count": 2,
+      "part_index": 0,
+      "sha256": "c26315e35a666e39bd8d593673da9fdbab858b6cafc18e481b7bb4407a59edd0",
+      "target": "distilled/cusp_weights/small.sqlite",
+      "target_bytes": 2868559872,
+      "target_sha256": "0d8e761080f528140da0dce11d68873201f0d9f1d0b90c3260a36fe36b113d0e"
+    },
+    {
+      "bytes": 1368559872,
+      "group": "weights-small",
+      "kind": "split-part",
+      "name": "preferred-interval-0.2.0-weights-small.sqlite.part01",
+      "offset": 1500000000,
+      "part_count": 2,
+      "part_index": 1,
+      "sha256": "2bf6febfc796e4b4e97e39d60d777c6b855b9f26065f5c35f27c6efb11d34b1e",
+      "target": "distilled/cusp_weights/small.sqlite",
+      "target_bytes": 2868559872,
+      "target_sha256": "0d8e761080f528140da0dce11d68873201f0d9f1d0b90c3260a36fe36b113d0e"
+    }
+  ],
+  "cusp_cases": 1470,
+  "distilled_bytes": 9181212480,
+  "generated_utc": "2026-11-29T19:06:10Z",
+  "schema": "preferred-interval-release-v2",
+  "source_extracted_bytes": 54193524172,
+  "source_files": 1730566,
+  "source_release": "0.1.0-prelim",
+  "total_basic_rows": 377118850,
+  "verification_entry_point": "verify_distilled.py",
+  "version": "0.2.0"
+}
