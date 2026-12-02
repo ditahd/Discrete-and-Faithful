@@ -1,0 +1,300 @@
+{
+  "certificates": {
+    "pillar_1_exact_bernstein": [
+      {
+        "bytes": 1132,
+        "path": "certificates/exact_covers.json.gz",
+        "sha256": "56308e40219d0b5c91825fac1d70e3e8c6a36e665abfe10e4c43de90f505d18b"
+      },
+      {
+        "bytes": 237690531,
+        "path": "certificates/exact_obligations.jsonl.gz",
+        "sha256": "620e6215e3ac33996fd2af21e86fc39431639cdca78688a5b384da29445f9586"
+      }
+    ],
+    "pillar_2_cusp_collar": [
+      {
+        "bytes": 22294528,
+        "path": "certificates/cusp_boxes/p10.sqlite",
+        "sha256": "91f15dc15ce211cc366df41db5a8eb78943205237cdca698a7a1bfe56ebd9aa8"
+      },
+      {
+        "bytes": 72110080,
+        "path": "certificates/cusp_boxes/p11.sqlite",
+        "sha256": "70863c2412621822243bed950ad93cfbae861a5380c492ea32eb3ece8d9f692a"
+      },
+      {
+        "bytes": 93327360,
+        "path": "certificates/cusp_boxes/p12.sqlite",
+        "sha256": "856a8a16f09d58a00fc9d46237ab5391999079ff2ec03cab9ab81647c6b1d11a"
+      },
+      {
+        "bytes": 100249600,
+        "path": "certificates/cusp_boxes/p13.sqlite",
+        "sha256": "83a792cc9600b7f0bcee8034dd683f09b40744e0015e65135d35adac4f09d0a6"
+      },
+      {
+        "bytes": 344043520,
+        "path": "certificates/cusp_boxes/p14.sqlite",
+        "sha256": "5e57e82a82f8438ea09bd9bdea76f36433e732d9ef34402616aadf2be19cad04"
+      },
+      {
+        "bytes": 174243840,
+        "path": "certificates/cusp_boxes/p15.sqlite",
+        "sha256": "cd823e3b28bba5b0731d028a59d52ee8d792e77ef2f51e8bb4f926573170c510"
+      },
+      {
+        "bytes": 250515456,
+        "path": "certificates/cusp_boxes/p16_17.sqlite",
+        "sha256": "9bc34554384c62e7048718f027ad4f0ee59079dc8f3b71f1d39f23164798d6c4"
+      },
+      {
+        "bytes": 518549504,
+        "path": "certificates/cusp_boxes/p18_29.sqlite",
+        "sha256": "dc483eeeb0870e62c64379d616abac8805d3056a0111a1877e6bf30be5ef1e8e"
+      },
+      {
+        "bytes": 48676864,
+        "path": "certificates/cusp_boxes/p30_inf.sqlite",
+        "sha256": "4f3cf8252acaa1ee715b5fee32a24f746e0ee2e0f1eade421f180d2e0df7a686"
+      }
+    ],
+    "pillar_3_ball_strips": [
+      {
+        "bytes": 17346560,
+        "path": "certificates/strip_certs.sqlite",
+        "sha256": "04d5db9ceec0d7a7f3eb61a4f4d2b0a73296cd3722185740bcfc81eca472e52e"
+      }
+    ]
+  },
+  "generated_utc": "2026-12-02T18:57:43Z",
+  "schema": "preferred-interval-manifest-v1",
+  "summary": {
+    "pillar_1_exact_bernstein": {
+      "boundary_algebraic_obligations": 2108,
+      "bytes": 237691663,
+      "mib": 226.68,
+      "obligations": 3289,
+      "rational_obligations": 1181,
+      "rings": [
+        "Z",
+        "Z[sqrt5]"
+      ],
+      "schema": "exact-bernstein-v1"
+    },
+    "pillar_2_cusp_collar": {
+      "basic_rows": 377118850,
+      "blocks": [
+        "tree_pairs",
+        "pair_cells",
+        "multi_cells",
+        "path",
+        "polar",
+        "coverage",
+        "globals"
+      ],
+      "bytes": 1624010752,
+      "cases": 1470,
+      "families": 9,
+      "gib": 1.5125,
+      "schema": "cusp-box-v1"
+    },
+    "pillar_3_ball_strips": {
+      "bytes": 17346560,
+      "certificates": 434,
+      "kinds": [
+        "strip(116)",
+        "cusp(313, ord 20 & 30)",
+        "family(5, p=10..13)",
+        "branch(313)",
+        "type_map+coverage"
+      ],
+      "mib": 16.54,
+      "schema": "ball-strip-v1"
+    },
+    "total_bytes": 1880223540,
+    "total_gib": 1.7511,
+    "verifiers_and_docs": {
+      "bytes": 1174565,
+      "files": 35,
+      "kib": 1147.0
+    }
+  },
+  "verifiers": [
+    {
+      "bytes": 7241,
+      "path": "verify_all.py",
+      "sha256": "7dffb47272643a849c2acd555bccbe3d3128c032ec6d193c8bd9694fb161649e"
+    },
+    {
+      "bytes": 5378,
+      "path": "README.md",
+      "sha256": "89c34a6765e3e6e20eb633b7cdd2b3ca23d145a82ca2d9b6949514bd492629cf"
+    },
+    {
+      "bytes": 6769,
+      "path": "tools/build_manifest.py",
+      "sha256": "6a8f83417acc69dd12a6c06bd54cbe61cd79524870e1124c9e844a418990e765"
+    },
+    {
+      "bytes": 34382,
+      "path": "verifiers/ball_strips/cusp_engine.py",
+      "sha256": "d12e862ea0713ac264f3f61d61f7438d4c7f20232f4917f615c6e00052e932e9"
+    },
+    {
+      "bytes": 1284,
+      "path": "verifiers/ball_strips/domains.py",
+      "sha256": "c59db4574964b43aa076d4fd004ae5d05004556c52e766e7fc70a4b55fc6e743"
+    },
+    {
+      "bytes": 26246,
+      "path": "verifiers/ball_strips/family_engine.py",
+      "sha256": "96c1ecfb930bc6c5169203b920ca9d441d1c2efd77b3347b2b201db34c8ffad3"
+    },
+    {
+      "bytes": 27047,
+      "path": "verifiers/ball_strips/family_series.py",
+      "sha256": "47184d9a3803967433a222d990b4190463a0a19fae7620614aea5905050253db"
+    },
+    {
+      "bytes": 4385,
+      "path": "verifiers/ball_strips/replay_branch.py",
+      "sha256": "9a5210de42ba30cb1e520aa3e320de7b0feb7b834a3454c47cc1142c5dc71463"
+    },
+    {
+      "bytes": 12989,
+      "path": "verifiers/ball_strips/replay_cusp.py",
+      "sha256": "ee7675e77c45a02502d626a3d421e8f7518a12fa910f7b553da3b9965e74fd0e"
+    },
+    {
+      "bytes": 17288,
+      "path": "verifiers/ball_strips/replay_family.py",
+      "sha256": "af3cb76f1338304715895d958f65ecd3b369c72971a6cf8e79bbfbee12851686"
+    },
+    {
+      "bytes": 8604,
+      "path": "verifiers/ball_strips/replay_strip.py",
+      "sha256": "80f9322653b2a03d09c5795c260855f12596347711e3e8e819be887b8611c939"
+    },
+    {
+      "bytes": 27328,
+      "path": "verifiers/ball_strips/strip_engine.py",
+      "sha256": "7b84ee590044a10d5cbc959e27ff5a4e0423a45e4fa78c21c3d84a3f768be91f"
+    },
+    {
+      "bytes": 20834,
+      "path": "verifiers/ball_strips/verify_strips.py",
+      "sha256": "3fca1ddfaccfd533f2b6f49e99716adc674ee13d3c282f1644caaa5803fcac00"
+    },
+    {
+      "bytes": 377,
+      "path": "verifiers/cusp_collar/Makefile",
+      "sha256": "1b28ee341df7ad8d398f3aabacc49d5b0425bca5b38eba8a4baf9bcdd7a038b3"
+    },
+    {
+      "bytes": 60960,
+      "path": "verifiers/cusp_collar/cusp_core.c",
+      "sha256": "9ece59b98f9dd360b9ea7ba24a3829b862d34b046e69ba1f77bef2510b6a10ac"
+    },
+    {
+      "bytes": 17014,
+      "path": "verifiers/cusp_collar/engine/catalogue.py",
+      "sha256": "3bf31423fa9b7248307ad6c47b02bfe6c83659f0b3d3030d8d9fc83c66fa440c"
+    },
+    {
+      "bytes": 316856,
+      "path": "verifiers/cusp_collar/engine/centered_base.json",
+      "sha256": "e392a54c0358a99659c17da8e792a198d5a7d4c9ee339851e300a142d78eb508"
+    },
+    {
+      "bytes": 62131,
+      "path": "verifiers/cusp_collar/engine/hard_pairs.json",
+      "sha256": "ddcc5ee13d168a7eba06f852eabe8d19da80ca8d3cff09b4a34cd94aa64b4f74"
+    },
+    {
+      "bytes": 6893,
+      "path": "verifiers/cusp_collar/engine/intervals.py",
+      "sha256": "e9a92f20707db02c100f2c94f9c7af82b09726c913cb9de60f3f50618e1c510c"
+    },
+    {
+      "bytes": 66320,
+      "path": "verifiers/cusp_collar/engine/normalizers.json",
+      "sha256": "08b9f1c3f990d1ae015bd46a4a364c556b65f1dc3aea751041063d1d79311900"
+    },
+    {
+      "bytes": 21714,
+      "path": "verifiers/cusp_collar/engine/taylor_model.py",
+      "sha256": "b4626ffbc2e3dd4cf883269dbe2a0c93f928a9b142050abc7f26fc9aa1fbe060"
+    },
+    {
+      "bytes": 3119,
+      "path": "verifiers/cusp_collar/globals/domains.py",
+      "sha256": "98b451ea92160e82c981654dcd176a33e6c2a4e4a6c3d71e87e28af2e5c09595"
+    },
+    {
+      "bytes": 25187,
+      "path": "verifiers/cusp_collar/globals/outer_prose.py",
+      "sha256": "2a3b75ae5fc836f3a7e6f64ad990a7768bb3709eb6bf65444d32aee15d14676e"
+    },
+    {
+      "bytes": 16660,
+      "path": "verifiers/cusp_collar/globals/overlap.py",
+      "sha256": "988bcce24ca4a234ba0da7ccb34c33ece3d5686160b5077b57cbc9c561b258ce"
+    },
+    {
+      "bytes": 51941,
+      "path": "verifiers/cusp_collar/globals/peripheral_collar.py",
+      "sha256": "8d9d9f40dcef81fc3c11c93b59dfb02564cc382c0ca763fc2c8630a9e59c1bbc"
+    },
+    {
+      "bytes": 14781,
+      "path": "verifiers/cusp_collar/globals/polar_sums.py",
+      "sha256": "482da6c16f2a756e13e9a6dd29922f7b91a604c016da558d0ab2a12a6edd2e76"
+    },
+    {
+      "bytes": 26102,
+      "path": "verifiers/cusp_collar/globals/tits_stars.py",
+      "sha256": "0f3859a3969511f1746a4c2fc776497e22d1653b8b87d4baf7b89642de8555e0"
+    },
+    {
+      "bytes": 124169,
+      "path": "verifiers/cusp_collar/verify_cusp.py",
+      "sha256": "01ea67eae16efbcc25aacfab064166bc71f17263dd2052af833256df550a30ae"
+    },
+    {
+      "bytes": 87,
+      "path": "verifiers/exact_bernstein/derivations/__init__.py",
+      "sha256": "371185cc0810272b9bac4af78831495203544230a7fcb333a38d16145960e9f4"
+    },
+    {
+      "bytes": 39527,
+      "path": "verifiers/exact_bernstein/derivations/boundary.py",
+      "sha256": "08f91e5f0ed880385388e70859b62b11eab646a66c3072bfe27ed80abe39ea3a"
+    },
+    {
+      "bytes": 29052,
+      "path": "verifiers/exact_bernstein/derivations/canonical_10_13.py",
+      "sha256": "0b7e4673e328a05139504e4862daaa1a6e16de5499bacc3ee30a445b42c94c82"
+    },
+    {
+      "bytes": 37376,
+      "path": "verifiers/exact_bernstein/derivations/kernels.py",
+      "sha256": "b81a35c6420b839eacde656587723ab7ac7b7f02e0ba530ea4e7bc55ea706ed6"
+    },
+    {
+      "bytes": 7929,
+      "path": "verifiers/exact_bernstein/derivations/outer_14_18.py",
+      "sha256": "16aa274047f18f696b804e0555405f62782f53e380c79a3c2606dcd329e56ac4"
+    },
+    {
+      "bytes": 11423,
+      "path": "verifiers/exact_bernstein/verify_derivations.py",
+      "sha256": "e591dffd4930b4c9b644ad489ee3ca95316035c17310afef37b76fdadc3bfa26"
+    },
+    {
+      "bytes": 35172,
+      "path": "verifiers/exact_bernstein/verify_exact.py",
+      "sha256": "09a9b6e463657babe268e8368ac9024ea4e1ffe9e93418b40944eb817ef4c3df"
+    }
+  ]
+}

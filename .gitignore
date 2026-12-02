@@ -1,10 +1,7 @@
 .venv/
-payload/
-assets/
-verification-output/
+certificates/
 __pycache__/
 *.pyc
+*.so
+*.dylib
 .DS_Store
-repacked-assets/
-distilled/
-assets-v2/
